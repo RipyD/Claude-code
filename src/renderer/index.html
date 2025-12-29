@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Web Browser</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin-right: 20px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .nav-controls button {
+            background: #34495e;
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .nav-controls button:hover {
+            background: #415b76;
+        }
+
+        .url-bar {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #34495e;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .ai-button {
+            background: #3498db;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .ai-button:hover {
+            background: #2980b9;
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .browser-view {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-right: 1px solid #ddd;
+        }
+
+        .screenshot-container {
+            flex: 1;
+            overflow: auto;
+            padding: 20px;
+            background: #ecf0f1;
+        }
+
+        .screenshot-container img {
+            max-width: 100%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+
+        .ai-sidebar {
+            width: 400px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -2px 0 4px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            background: #f8f9fa;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom-color: #3498db;
+            color: #3498db;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow: auto;
+            padding: 15px;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 10px 12px;
+            border-radius: 8px;
+            max-width: 90%;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: #3498db;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .message.assistant {
+            background: #ecf0f1;
+            color: #2c3e50;
+            align-self: flex-start;
+        }
+
+        .chat-input-container {
+            border-top: 1px solid #ddd;
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .send-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .send-button:hover {
+            background: #2980b9;
+        }
+
+        .task-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .execute-task-button {
+            width: 100%;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .execute-task-button:hover {
+            background: #229954;
+        }
+
+        .task-result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+
+        .feature-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .feature-button {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .feature-button:hover {
+            background: #8e44ad;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            padding: 8px;
+            background: #e8f5e9;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 AI Browser</h1>
+        <div class="nav-controls">
+            <button id="backBtn">← Back</button>
+            <button id="forwardBtn">Forward →</button>
+            <button id="reloadBtn">⟳ Reload</button>
+        </div>
+        <input type="text" class="url-bar" id="urlBar" placeholder="Enter URL or ask AI to browse...">
+        <button class="ai-button" id="goBtn">Go</button>
+    </div>
+
+    <div class="main-content">
+        <div class="browser-view">
+            <div class="screenshot-container" id="screenshotContainer">
+                <div class="loading">Enter a URL or ask the AI to browse the web for you</div>
+            </div>
+        </div>
+
+        <div class="ai-sidebar">
+            <div class="sidebar-tabs">
+                <button class="tab active" data-tab="chat">Chat</button>
+                <button class="tab" data-tab="tasks">Tasks</button>
+                <button class="tab" data-tab="features">Features</button>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Chat Tab -->
+                <div class="tab-content" id="chat-tab">
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message assistant">
+                                Hi! I'm your AI browsing assistant. I can help you navigate websites, extract information, summarize content, and complete tasks autonomously. What would you like to do?
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything about the current page...">
+                            <button class="send-button" id="sendBtn">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tasks Tab -->
+                <div class="tab-content" id="tasks-tab" style="display: none;">
+                    <h3>Autonomous Task Execution</h3>
+                    <p style="margin: 10px 0; font-size: 13px; color: #666;">
+                        Describe a task and let the AI complete it autonomously.
+                    </p>
+                    <textarea class="task-input" id="taskInput" rows="4" placeholder="Example: 'Search for the latest news about AI on Google'"></textarea>
+                    <button class="execute-task-button" id="executeTaskBtn">Execute Task</button>
+                    <div id="taskResult"></div>
+                </div>
+
+                <!-- Features Tab -->
+                <div class="tab-content" id="features-tab" style="display: none;">
+                    <h3>AI Features</h3>
+                    <div class="feature-buttons">
+                        <button class="feature-button" id="summarizeBtn">📝 Summarize</button>
+                        <button class="feature-button" id="analyzeBtn">🔍 Analyze</button>
+                        <button class="feature-button" id="extractBtn">📊 Extract Data</button>
+                        <button class="feature-button" id="screenshotBtn">📸 Screenshot</button>
+                    </div>
+                    <div id="featureResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
