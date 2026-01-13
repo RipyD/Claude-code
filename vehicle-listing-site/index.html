@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Marketplace - Cars, Planes & Helicopters</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🚁 Vehicle Marketplace</h1>
+            <p class="tagline">Buy and Sell Cars, Planes, and Helicopters Anonymously</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Action Buttons -->
+        <div class="action-bar">
+            <button id="addListingBtn" class="btn btn-primary">+ Add Listing</button>
+            <div class="filter-group">
+                <label>Filter by:</label>
+                <select id="vehicleTypeFilter">
+                    <option value="all">All Vehicles</option>
+                    <option value="car">Cars</option>
+                    <option value="plane">Planes</option>
+                    <option value="helicopter">Helicopters</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <input type="text" id="searchInput" placeholder="Search listings...">
+            </div>
+        </div>
+
+        <!-- Listings Grid -->
+        <div id="listingsContainer" class="listings-grid">
+            <!-- Listings will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state">
+            <h2>No listings yet</h2>
+            <p>Be the first to add a vehicle listing!</p>
+        </div>
+    </main>
+
+    <!-- Add/Edit Listing Modal -->
+    <div id="listingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Add New Listing</h2>
+            <form id="listingForm">
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type *</label>
+                    <select id="vehicleType" required>
+                        <option value="">Select type...</option>
+                        <option value="car">Car</option>
+                        <option value="plane">Plane</option>
+                        <option value="helicopter">Helicopter</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" placeholder="e.g., 2020 Tesla Model 3" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price (USD) *</label>
+                    <input type="number" id="price" placeholder="50000" min="0" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="year">Year *</label>
+                        <input type="number" id="year" placeholder="2020" min="1900" max="2026" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="condition">Condition *</label>
+                        <select id="condition" required>
+                            <option value="">Select condition...</option>
+                            <option value="new">New</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" rows="4" placeholder="Detailed description of the vehicle..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageUrl">Image URL (optional)</label>
+                    <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label for="contactInfo">Contact Information *</label>
+                    <input type="text" id="contactInfo" placeholder="Email or phone number" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Listing</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- View Listing Modal -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" id="viewModalClose">&times;</span>
+            <div id="viewContent">
+                <!-- Listing details will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Vehicle Marketplace. Anonymous listings for your privacy.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
