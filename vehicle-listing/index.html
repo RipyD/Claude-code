@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Listings</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Vehicle Listings</h1>
+            <nav>
+                <button class="filter-btn active" data-category="all">All Vehicles</button>
+                <button class="filter-btn" data-category="car">Cars</button>
+                <button class="filter-btn" data-category="plane">Planes</button>
+                <button class="filter-btn" data-category="helicopter">Helicopters</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="vehicleGrid" class="vehicle-grid"></div>
+    </main>
+
+    <!-- Photo Gallery Modal -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="gallery-container">
+                <button class="gallery-nav prev">&lt;</button>
+                <img id="galleryImage" src="" alt="Vehicle Photo">
+                <button class="gallery-nav next">&gt;</button>
+            </div>
+            <div class="gallery-thumbnails" id="galleryThumbnails"></div>
+        </div>
+    </div>
+
+    <!-- Contact Form Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content contact-form-container">
+            <span class="close">&times;</span>
+            <h2>Contact About This Vehicle</h2>
+            <form id="contactForm">
+                <input type="hidden" id="vehicleId">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+            <div id="formSuccess" class="form-success" style="display: none;">
+                Thank you! Your message has been sent successfully.
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
