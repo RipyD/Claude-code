@@ -13,6 +13,13 @@ A clean, modern vehicle listing website for showcasing cars, planes, and helicop
 
 ## How to Use
 
+### Quick Start (Mac)
+```bash
+cd vehicle-listing
+./open-mac.sh
+```
+
+### Manual Method
 1. Open `index.html` in any modern web browser
 2. Browse all vehicles or filter by category using the navigation buttons
 3. Click "View Photos" to open the photo gallery
@@ -26,6 +33,7 @@ vehicle-listing/
 ├── index.html       # Main HTML structure
 ├── styles.css       # All styling and responsive design
 ├── script.js        # JavaScript functionality and vehicle data
+├── open-mac.sh      # Mac launcher script
 └── README.md        # This file
 ```
 
